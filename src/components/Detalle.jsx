@@ -1,11 +1,18 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import Carrusel from './Carrusel'
-import { IconoCerrar, IconoWhatsApp, IconoInstagram, IconoUbicacion } from './Iconos'
+import Compartir from './Compartir'
+import Relacionados from './Relacionados'
+import { IconoCerrar, IconoWhatsApp, IconoUbicacion } from './Iconos'
 import { formatearPrecio, ETIQUETA_ESTADO } from '../utils'
 import { CATEGORIAS } from '../data/articulos'
-import { linkWhatsApp, linkInstagram } from '../config'
+import { linkWhatsApp } from '../config'
 
-export default function Detalle({ articulo, onCerrar }) {
+export default function Detalle({ articulo, relacionados = [], onAbrir, onCerrar }) {
+  const panel = useRef(null)
+
+  // Al pasar a un artículo relacionado, vuelve arriba del detalle
+  useEffect(() => { panel.current?.scrollTo({ top: 0 }) }, [articulo.id])
+
   useEffect(() => {
     const alPresionar = (e) => { if (e.key === 'Escape') onCerrar() }
     document.addEventListener('keydown', alPresionar)
@@ -23,7 +30,7 @@ export default function Detalle({ articulo, onCerrar }) {
 
   return (
     <div className="modal" onClick={onCerrar} role="dialog" aria-modal="true" aria-labelledby="detalle-titulo">
-      <div className="modal__panel" onClick={(e) => e.stopPropagation()}>
+      <div className="modal__panel" ref={panel} onClick={(e) => e.stopPropagation()}>
         <button className="modal__cerrar" onClick={onCerrar} aria-label="Cerrar">
           <IconoCerrar />
         </button>
@@ -73,11 +80,12 @@ export default function Detalle({ articulo, onCerrar }) {
                 <IconoWhatsApp /> Consultar por WhatsApp
               </a>
             )}
-            <a className="btn btn--secundario" href={articulo.instagram || linkInstagram()} target="_blank" rel="noopener noreferrer">
-              <IconoInstagram /> Ver en Instagram
-            </a>
           </div>
+
+          <Compartir articulo={articulo} />
         </div>
+
+        <Relacionados articulo={articulo} lista={relacionados} onAbrir={onAbrir} />
       </div>
     </div>
   )

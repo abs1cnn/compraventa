@@ -39,7 +39,6 @@ Desde ahí, cada cambio en la planilla aparece en la página (Google tarda hasta
 | Detalles | `Año: 2019 \| Kilómetros: 98.000 km` (separar con `\|`) |
 | Formas de pago | `Efectivo \| Transferencia` (separar con `\|`) |
 | Fotos | Un link por renglón (Alt+Enter dentro de la celda) o separados con `\|`. La primera es la portada |
-| Instagram | Link a la publicación (opcional) |
 
 **Fotos desde Google Drive:** subir la foto a Drive, botón derecho → Compartir → "Cualquier persona con el
 enlace", copiar el link y pegarlo en la columna Fotos. La página lo convierte sola.

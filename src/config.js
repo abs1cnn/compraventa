@@ -4,6 +4,8 @@
 export const VENDEDOR = {
   // Nombre que aparece en el encabezado y en el pie
   nombre: 'Compra & Venta',
+  // Sigla que aparece como logo al lado del nombre
+  sigla: 'MVF',
   // Frase corta debajo del título principal
   lema: 'Vehículos, propiedades y tecnología. Trato directo con el dueño.',
   // Número de WhatsApp en formato internacional, SIN "+", espacios ni guiones.
@@ -16,6 +18,9 @@ export const VENDEDOR = {
   // Foto del responsable: ruta dentro de /public (p. ej. 'img/maicol.jpg').
   // Si queda vacío se muestran sus iniciales.
   fotoResponsable: '',
+  // Foto de fondo de la portada (link de internet o ruta en /public, p. ej. 'img/portada.jpg').
+  // Si queda vacío, la portada es lisa.
+  fotoPortada: 'https://images.unsplash.com/photo-1582771642862-80ab355f12ca',
   // Ciudad / zona
   ubicacion: 'Córdoba, Argentina',
 }

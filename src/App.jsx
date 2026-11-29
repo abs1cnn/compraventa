@@ -6,7 +6,9 @@ import useArticulos from './data/useArticulos'
 import { VENDEDOR, linkWhatsApp, linkInstagram } from './config'
 import Tarjeta from './components/Tarjeta'
 import Detalle from './components/Detalle'
-import { IconoWhatsApp, IconoInstagram, IconoBuscar } from './components/Iconos'
+import { buscarRelacionados } from './components/Relacionados'
+import { IconoWhatsApp, IconoInstagram, IconoBuscar, IconoLuna, IconoSol } from './components/Iconos'
+import { urlFoto } from './utils'
 
 const ORDEN_ESTADO = { disponible: 0, reservado: 1, vendido: 2 }
 
@@ -17,6 +19,25 @@ export default function App() {
   const [orden, setOrden] = useState('destacados')
   const [lugar, setLugar] = useState('todas')
   const [abierto, setAbierto] = useState(null)
+
+  // Modo noche: recuerda la elección; si no hay, usa la del sistema
+  const [tema, setTema] = useState(() => {
+    try {
+      const guardado = localStorage.getItem('tema')
+      if (guardado) return guardado
+    } catch { /* sin almacenamiento */ }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'
+  })
+  useEffect(() => {
+    document.documentElement.dataset.tema = tema
+    try { localStorage.setItem('tema', tema) } catch { /* sin almacenamiento */ }
+  }, [tema])
+  const cambiarTema = () => setTema((t) => (t === 'oscuro' ? 'claro' : 'oscuro'))
+
+  const irA = (id) => (e) => {
+    e.preventDefault()
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   // Permite compartir el link de un artículo puntual: .../#toyota-hilux-2019
   useEffect(() => {
@@ -70,16 +91,23 @@ export default function App() {
       <header className="encabezado">
         <div className="contenedor encabezado__fila">
           <a href="#" className="marca" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>
-            {VENDEDOR.nombre}
+            {VENDEDOR.sigla && <span className="marca__sigla">{VENDEDOR.sigla}</span>}
+            <span className="marca__nombre">{VENDEDOR.nombre}</span>
           </a>
           <nav className="encabezado__redes">
-            <a href="#quien-somos" className="encabezado__link encabezado__link--secundario" onClick={(e) => { e.preventDefault(); document.getElementById('quien-somos').scrollIntoView({ behavior: 'smooth' }) }}>
+            <a href="#catalogo" className="encabezado__link encabezado__link--secundario" onClick={irA('catalogo')}>
+              Catálogo
+            </a>
+            <a href="#quien-somos" className="encabezado__link encabezado__link--secundario" onClick={irA('quien-somos')}>
               Quién somos
             </a>
-            <a href="#vender" className="encabezado__link" onClick={(e) => { e.preventDefault(); document.getElementById('vender').scrollIntoView({ behavior: 'smooth' }) }}>
+            <a href="#vender" className="encabezado__link" onClick={irA('vender')}>
               Quiero vender
             </a>
             <a href={linkInstagram()} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><IconoInstagram /></a>
+            <button type="button" className="tema" onClick={cambiarTema} aria-label={tema === 'oscuro' ? 'Pasar a modo día' : 'Pasar a modo noche'} title={tema === 'oscuro' ? 'Modo día' : 'Modo noche'}>
+              {tema === 'oscuro' ? <IconoSol /> : <IconoLuna />}
+            </button>
             <a className="btn btn--whatsapp btn--chico" href={linkWhatsApp('Hola, vi tu página y quería hacer una consulta.')} target="_blank" rel="noopener noreferrer">
               <IconoWhatsApp size={16} /> <span>Contacto</span>
             </a>
@@ -88,13 +116,25 @@ export default function App() {
       </header>
 
       <section className="portada">
-        <div className="contenedor">
+        {VENDEDOR.fotoPortada && (
+          <img className="portada__fondo" src={urlFoto(VENDEDOR.fotoPortada, 2000)} alt="" aria-hidden="true" fetchpriority="high" />
+        )}
+        <div className="contenedor portada__contenido">
           <p className="portada__antetitulo">{VENDEDOR.ubicacion}</p>
           <h1 className="portada__titulo">Compra y venta de vehículos, propiedades y tecnología.</h1>
           <p className="portada__lema">{VENDEDOR.lema}</p>
-          <a href="#catalogo" className="btn btn--dorado" onClick={(e) => { e.preventDefault(); document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }) }}>
+          <a href="#catalogo" className="btn btn--dorado" onClick={irA('catalogo')}>
             Ver catálogo
           </a>
+          {VENDEDOR.responsable && (
+            <div className="portada__firma">
+              {VENDEDOR.sigla && <span className="portada__firma-sigla" aria-hidden="true">{VENDEDOR.sigla}</span>}
+              <div>
+                <span className="portada__firma-nombre">{VENDEDOR.responsable}</span>
+                <span className="portada__firma-rol">Responsable · Atención personalizada</span>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -175,7 +215,7 @@ export default function App() {
 
       <footer className="pie">
         <div className="contenedor pie__fila">
-          <span>© {new Date().getFullYear()} {VENDEDOR.nombre}</span>
+          <span>© {new Date().getFullYear()} {[VENDEDOR.sigla, VENDEDOR.nombre].filter(Boolean).join(' ')}</span>
           <span>Los precios pueden modificarse sin previo aviso.</span>
         </div>
       </footer>
@@ -184,7 +224,9 @@ export default function App() {
         <IconoWhatsApp size={28} />
       </a>
 
-      {abierto && <Detalle articulo={abierto} onCerrar={cerrar} />}
+      {abierto && (
+        <Detalle articulo={abierto} relacionados={buscarRelacionados(abierto, articulos)} onAbrir={abrir} onCerrar={cerrar} />
+      )}
     </>
   )
 }

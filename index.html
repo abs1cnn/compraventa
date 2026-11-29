@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14181f" />
     <meta name="description" content="Compra y venta de autos, motos, propiedades y celulares." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,7 +12,13 @@
       href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <title>Compra y Venta</title>
+    <script>
+      try {
+        var t = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+        document.documentElement.dataset.tema = t;
+      } catch (e) {}
+    </script>
+    <title>MVF Compra &amp; Venta</title>
   </head>
   <body>
     <div id="root"></div>
