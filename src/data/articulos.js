@@ -3,6 +3,7 @@
 //  y cambiá los datos.
 //
 //  categoria:   'autos' | 'motos' | 'casas' | 'celulares'
+//  ubicacion:   ciudad o localidad donde está el artículo (p. ej. 'Cosquín')
 //  moneda:      'USD' | 'ARS'
 //  estado:      'disponible' | 'reservado' | 'vendido'
 //  imagenes:    una o varias fotos. Pueden ser rutas dentro de /public
@@ -28,6 +29,7 @@ export const ARTICULOS = [
     id: 'toyota-hilux-2019',
     categoria: 'autos',
     titulo: 'Toyota Hilux SRV 2.8 4x4',
+    ubicacion: 'Córdoba',
     precio: 32500,
     moneda: 'USD',
     estado: 'disponible',
@@ -47,6 +49,7 @@ export const ARTICULOS = [
     id: 'vw-amarok-2017',
     categoria: 'autos',
     titulo: 'Volkswagen Amarok Highline V6',
+    ubicacion: 'Cosquín',
     precio: 27900,
     moneda: 'USD',
     estado: 'reservado',
@@ -66,6 +69,7 @@ export const ARTICULOS = [
     id: 'honda-xr250-2022',
     categoria: 'motos',
     titulo: 'Honda XR 250 Tornado',
+    ubicacion: 'Villa Carlos Paz',
     precio: 6200,
     moneda: 'USD',
     estado: 'disponible',
@@ -85,6 +89,7 @@ export const ARTICULOS = [
     id: 'yamaha-fz25-2021',
     categoria: 'motos',
     titulo: 'Yamaha FZ 25',
+    ubicacion: 'Córdoba',
     precio: 5400000,
     moneda: 'ARS',
     estado: 'disponible',
@@ -104,6 +109,7 @@ export const ARTICULOS = [
     id: 'casa-villa-allende',
     categoria: 'casas',
     titulo: 'Casa 3 dormitorios — Villa Allende',
+    ubicacion: 'Villa Allende',
     precio: 145000,
     moneda: 'USD',
     estado: 'disponible',
@@ -124,6 +130,7 @@ export const ARTICULOS = [
     id: 'depto-nueva-cordoba',
     categoria: 'casas',
     titulo: 'Departamento 1 dormitorio — Nueva Córdoba',
+    ubicacion: 'Córdoba',
     precio: 68000,
     moneda: 'USD',
     estado: 'vendido',
@@ -143,6 +150,7 @@ export const ARTICULOS = [
     id: 'iphone-15-pro',
     categoria: 'celulares',
     titulo: 'iPhone 15 Pro 256 GB',
+    ubicacion: 'Córdoba',
     precio: 1050,
     moneda: 'USD',
     estado: 'disponible',
@@ -162,6 +170,7 @@ export const ARTICULOS = [
     id: 'samsung-s24-ultra',
     categoria: 'celulares',
     titulo: 'Samsung Galaxy S24 Ultra 512 GB',
+    ubicacion: 'Cosquín',
     precio: 1180000,
     moneda: 'ARS',
     estado: 'disponible',

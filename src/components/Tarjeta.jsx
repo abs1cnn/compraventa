@@ -1,6 +1,7 @@
 import Imagen from './Imagen'
 import { formatearPrecio, ETIQUETA_ESTADO } from '../utils'
 import { CATEGORIAS } from '../data/articulos'
+import { IconoUbicacion } from './Iconos'
 
 export default function Tarjeta({ articulo, onAbrir }) {
   const categoria = CATEGORIAS.find((c) => c.id === articulo.categoria)?.nombre
@@ -16,7 +17,12 @@ export default function Tarjeta({ articulo, onAbrir }) {
           )}
         </div>
         <div className="tarjeta__cuerpo">
-          <p className="tarjeta__categoria">{categoria}</p>
+          <div className="tarjeta__meta">
+            <p className="tarjeta__categoria">{categoria}</p>
+            {articulo.ubicacion && (
+              <span className="ubicacion"><IconoUbicacion /> {articulo.ubicacion}</span>
+            )}
+          </div>
           <h3 className="tarjeta__titulo">{articulo.titulo}</h3>
           {detalles.length > 0 && <p className="tarjeta__detalles">{detalles.join(' · ')}</p>}
           <div className="tarjeta__pie">

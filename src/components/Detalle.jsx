@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import Carrusel from './Carrusel'
-import { IconoCerrar, IconoWhatsApp, IconoInstagram } from './Iconos'
+import { IconoCerrar, IconoWhatsApp, IconoInstagram, IconoUbicacion } from './Iconos'
 import { formatearPrecio, ETIQUETA_ESTADO } from '../utils'
 import { CATEGORIAS } from '../data/articulos'
 import { linkWhatsApp, linkInstagram } from '../config'
@@ -18,7 +18,7 @@ export default function Detalle({ articulo, onCerrar }) {
 
   const categoria = CATEGORIAS.find((c) => c.id === articulo.categoria)?.nombre
   const precio = formatearPrecio(articulo.precio, articulo.moneda)
-  const mensaje = `Hola, me interesa "${articulo.titulo}" publicado a ${precio}. ¿Sigue disponible?`
+  const mensaje = `Hola, me interesa "${articulo.titulo}"${articulo.ubicacion ? ` (${articulo.ubicacion})` : ''} publicado a ${precio}. ¿Sigue disponible?`
   const vendido = articulo.estado === 'vendido'
 
   return (
@@ -41,6 +41,9 @@ export default function Detalle({ articulo, onCerrar }) {
           </p>
           <h2 id="detalle-titulo" className="detalle__titulo">{articulo.titulo}</h2>
           <p className="detalle__precio">{precio}</p>
+          {articulo.ubicacion && (
+            <p className="ubicacion ubicacion--detalle"><IconoUbicacion size={16} /> {articulo.ubicacion}</p>
+          )}
 
           <p className="detalle__descripcion">{articulo.descripcion}</p>
 
