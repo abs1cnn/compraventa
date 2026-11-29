@@ -1,0 +1,10 @@
+Poné acá las fotos de los artículos (jpg o webp, idealmente 1200 px de ancho, formato 4:3).
+
+Después, en src/data/articulos.js, agregá las rutas en "imagenes", por ejemplo:
+
+  imagenes: ['img/hilux-1.jpg', 'img/hilux-2.jpg', 'img/hilux-3.jpg'],
+
+La primera foto es la que se ve en la tarjeta del catálogo.
+
+Podés poner una sola foto o varias: con varias, en el detalle se pasan como carrusel
+(flechas, miniaturas, o deslizando con el dedo en el celular).
